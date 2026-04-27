@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    div {
+        border:1px;
+        box-shadow: 3px 3px 5px black;
+    }
+    img{
+        width: 200px;
+    }
+    #contenedor {
+        display:flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding:10px;
+    }
+</style>
+<body>
+    <h1>Jugadores del Real Madrid</h1>
+    <div id="contenedor">
+
+    </div>
+    <script>
+     fetch('jugadores.json')
+            .then(function(response) {
+                if (!response.ok) {
+                throw new Error('No se pudo cargar el archivo JSON.');
+                }
+                return response.json(); 
+            })
+            .then(function(data) {
+                 console.log(data);
+                      for(let jugador of data.jugadores){                       
+           
+            let nombreJugador = jugador.nombre;
+            let edadJugador = jugador.edad;
+            let fichaJugador = jugador.ficha;
+            let fotoJugador = jugador.foto;
+            let nuevaTarjeta = document.createElement("div");
+            let tituloJugador = document.createElement("h1")
+            tituloJugador.innerHTML = nombreJugador;
+            tituloJugador.setAttribute("style","text-align:center;font-family:arial")
+            nuevaTarjeta.appendChild(tituloJugador);
+            let tituloEdad = document.createElement("h2");
+            tituloEdad.innerHTML = "Edad: "+edadJugador;
+            nuevaTarjeta.appendChild(tituloEdad);
+            //Ahora añado la Ficha
+            let tituloFicha = document.createElement("h3");
+            tituloFicha.innerHTML = "Ficha: "+fichaJugador;
+             nuevaTarjeta.appendChild(tituloFicha);
+            //ahora añado la foto
+            let nuevaFoto = document.createElement("img");
+            nuevaFoto.src = fotoJugador;
+            nuevaTarjeta.appendChild(nuevaFoto);
+            //finalmente añado la tarjeta al contenedor
+            document.getElementById("contenedor").appendChild(nuevaTarjeta);
+
+        }
+
+             
+            })
+            .catch(function(error) {
+                console.error('Se produjo un error al cargar el archivo JSON:', error);
+            });
+
+  
+    </script>
+
+
+</body>
+
+</html>

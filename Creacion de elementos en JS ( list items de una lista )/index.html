@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Lista jugadores</h1>
+    <button id="boton">cargar lista jugadores</button>
+    <ol id="lista-jugadores">
+
+    </ol>
+
+    <script>
+        fetch('jugadoresMadrid.json')
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('No se pudo cargar el archivo JSON.');
+                }
+                return response.json(); // Convertimos la respuesta a JSON
+            })
+            .then(function (data) {
+
+                document.getElementById("boton").addEventListener("click", cargarLista);
+                function cargarLista() {
+
+                    document.getElementById("lista-jugadores").innerHTML = "";
+                    
+
+
+                    for (let i = 0; i < data.jugadores.length; i++) {
+
+                        let nuevoLi = document.createElement("li");
+                        nuevoLi.innerHTML = data.jugadores[i];
+                        nuevoLi.setAttribute("style", "color:purple")
+                        document.getElementById("lista-jugadores").appendChild(nuevoLi);
+
+                    }
+                }
+
+            })
+            .catch(function (error) {
+                console.error('Se produjo un error al cargar el archivo JSON:', error);
+            });
+
+
+
+    </script>
+</body>
+
+</html>

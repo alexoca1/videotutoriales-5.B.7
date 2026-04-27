@@ -1,0 +1,28 @@
+{
+  "jugadores": [
+    {
+      "nombre": "Mbappe",
+      "edad": 28,
+      "ficha": 200000000,
+      "foto": "images/1.jpg"
+    },
+    {
+      "nombre": "Valverde",
+      "edad": 26,
+      "ficha": 189072513,
+      "foto": "images/2.jpg"
+    },
+    {
+      "nombre": "Carvajal",
+      "edad": 34,
+      "ficha": 202351035,
+      "foto": "images/3.jpg"
+    },
+    {
+      "nombre": "Vinicius",
+      "edad": 27,
+      "ficha": 192351035,
+      "foto": "images/4.jpg"
+    }
+  ]
+}
